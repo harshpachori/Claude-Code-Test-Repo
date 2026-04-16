@@ -203,7 +203,177 @@ const MODULES = [
         extension: 'Set up two flashlights from different angles. What happens to your shadow when two lights shine on you at once? Can you make a shadow with no hard edges?',
       },
 
-      // ── Stories 6–10 added in Chunk 2 ──
+      // ── 6 ── LIGHT & SHADOW ───────────────────────────────────────────
+      {
+        id: 'sunny-spot-detectives',
+        title: 'Sunny Spot Detectives',
+        concept: "Moving Light & Earth's Rotation",
+        theme: 'light-shadow',
+        materials: [
+          'A sunny window',
+          'Masking tape or chalk',
+          'Paper and a pencil',
+          'A clock or phone timer',
+        ],
+        script: `Agent alert! The Sunbeam Family is visiting your home today! They travelled 150 million kilometres from the sun just to peek through your window. When they arrive, they leave glowing golden patches on your floor. But here is the mystery: the Sunbeam Family NEVER stays still! They are explorers, always creeping somewhere new. If you mark exactly where a sunny patch is right now and come back in 15 minutes — will it still be there? Or will it have moved to a new spot? Your mission is to TRACK the Sunbeam Family. Place your tape, set your timer, and investigate. Where do they go?`,
+        interactions: {
+          age3: {
+            label: 'For your 3-year-old',
+            prompts: [
+              'Step into the sunny spot! Is it warm or cool on your feet?',
+              'Make a shadow inside the sunny patch!',
+              'Come back later — is the sunny spot in the same place, or did it move?',
+            ],
+          },
+          age5: {
+            label: 'For your 5-year-old',
+            prompts: [
+              'Trace the outline of the sunny patch with tape. Note the exact time.',
+              'Come back in 15 minutes — how far has it moved? Which direction?',
+              'Can you predict where it will be in another 15 minutes before checking?',
+            ],
+          },
+        },
+        physicalActivity: 'Find a sunny patch on the floor or wall. Carefully outline it with tape. Write the time on a slip of paper beside it. Come back every 15 minutes and trace again — compare how far the patch has traveled and in which direction.',
+        explanation: "The sun seems to move because Earth is spinning! As our planet rotates, the angle sunlight enters through windows slowly changes. Sunny patches creep across the floor all day — they are nature's own clock!",
+        extension: 'Check your sunny patch every hour for three hours. Draw a simple map of its journey. Can you predict exactly where it will be before you check?',
+      },
+
+      // ── 7 ── COUNTING & GROUPING ──────────────────────────────────────
+      {
+        id: 'great-sock-sort',
+        title: 'The Great Sock Sort',
+        concept: 'Sorting & Grouping',
+        theme: 'counting-grouping',
+        materials: [
+          'A pile of 10 to 14 mixed socks from the laundry',
+        ],
+        script: `TORNADO ALERT! A terrible sock tornado hit the drawer last night and now all the socks are completely mixed up! Blue socks, stripy socks, tiny baby socks, big grown-up socks — all tumbled together in one confused pile. The socks are very sad! Each sock is missing its partner. A sock family is two socks that match — same colour, same size, same pattern! Can you dig through the pile, find all the sock families, and reunite them? And here is your bonus challenge: once you have found every family, COUNT how many pairs you made. How many sock families live in this house? Ready, sock detective? Go!`,
+        interactions: {
+          age3: {
+            label: 'For your 3-year-old',
+            prompts: [
+              'Find a blue sock! Now find its matching partner!',
+              'Put the matching socks together — great detective work!',
+              "How many pairs did we make? Let's count together: 1, 2, 3...",
+            ],
+          },
+          age5: {
+            label: 'For your 5-year-old',
+            prompts: [
+              'Sort ALL the socks by colour first — how many colour groups do you get?',
+              'Now sort them again by size. Do you get the same number of groups?',
+              'Which sorting rule — colour, size, or pattern — gives the most groups?',
+            ],
+          },
+        },
+        physicalActivity: 'Dump a laundry basket of mixed socks on the floor. Sort into matched pairs and count the total. Then challenge: re-sort all of them by colour only, then by size only. Notice how the same socks give different groupings depending on the rule!',
+        explanation: 'Sorting means grouping things by a shared rule. Counting pairs means counting by 2s. The same objects can be organised many different ways depending on the rule you choose — this is how databases and libraries are built!',
+        extension: 'Sort the socks three ways at once: colour, size, AND pattern. Which method creates the most groups? Which gives the fewest?',
+      },
+
+      // ── 8 ── COUNTING & GROUPING ──────────────────────────────────────
+      {
+        id: 'royal-share-out',
+        title: 'The Royal Share-Out',
+        concept: 'Equal Sharing & Division',
+        theme: 'counting-grouping',
+        materials: [
+          '10 to 15 small snacks — grapes, raisins, or crackers',
+          'Two small plates or bowls',
+        ],
+        script: `Hear ye, hear ye! Welcome to Counting Kingdom! The Royal Chef has a big pile of grapes and must split them PERFECTLY between Prince Pip and Princess Pearl. The royal rule is strict: both royals must receive EXACTLY the same amount. Not one more, not one less! If Pearl gets more, Pip will be very sad. Can YOU be the Royal Distributor today? The magic move is: one for Pip, one for Pearl, one for Pip, one for Pearl — all the way until the pile is gone! But what if one grape is left over at the very end? What should the Royal Distributor do with it? That is today's royal puzzle!`,
+        interactions: {
+          age3: {
+            label: 'For your 3-year-old',
+            prompts: [
+              'Give one to THIS plate, one to THAT plate. Keep going!',
+              'Are both plates the same now? Count them together!',
+              'Is it fair? Does each royal have the same amount?',
+            ],
+          },
+          age5: {
+            label: 'For your 5-year-old',
+            prompts: [
+              'Count the total snacks first. If there are 10, how many will each royal get?',
+              'Try 11 snacks — does it work out evenly? What is left over?',
+              'Now share among THREE royals using three plates. Which totals divide perfectly?',
+            ],
+          },
+        },
+        physicalActivity: 'Place 10 to 14 small snacks in a pile. Distribute them one at a time, alternating between two plates. Count each plate at the end and compare. Discuss what to do with any leftover. Then try sharing among three plates!',
+        explanation: 'Sharing equally is how division works! One-for-you one-for-me divides by 2. Any leftover is called a remainder. Ten divided by 2 gives 5 each with no remainder. Eleven gives 5 each with 1 left over!',
+        extension: 'Try the royal share-out with three plates. Use 9, 10, and 11 snacks. Which total divides perfectly with nothing left over?',
+      },
+
+      // ── 9 ── SHAPES & PATTERNS ────────────────────────────────────────
+      {
+        id: 'zigzag-pattern-road',
+        title: "Zigzag's Pattern Road",
+        concept: 'Patterns & Sequences',
+        theme: 'shapes-patterns',
+        materials: [
+          'Six to ten small items of two different types',
+          'For example: spoons and forks, toy cars and blocks, or shoes and books',
+        ],
+        script: `Zigzag the Zebra is building the most beautiful road in the jungle! But it is not just any road — it follows a SECRET PATTERN. Every step goes: spoon, fork, spoon, fork, spoon, fork! Once you know the rule, you can predict what comes next! Zigzag needs road builders today. Can you lay out the items and keep the pattern going all the way to the end? And here is the real challenge: can you invent your OWN secret pattern using different items? Maybe big, small, big, small? Or red, blue, green, red, blue, green? Once you build it, hide the last two pieces and see if your partner can figure out what goes there. Ready, pattern builder?`,
+        interactions: {
+          age3: {
+            label: 'For your 3-year-old',
+            prompts: [
+              'Spoon... fork... spoon... what comes next? YOU put it down!',
+              'Point along the whole road — spoon, fork, spoon, fork!',
+              'Can you copy my pattern using completely different toys?',
+            ],
+          },
+          age5: {
+            label: 'For your 5-year-old',
+            prompts: [
+              'Make a pattern using THREE kinds of objects instead of just two.',
+              'Hide the last item and ask your partner to guess what it must be.',
+              'Can you make a pattern using SIZE — big, small, big, small — instead of type?',
+            ],
+          },
+        },
+        physicalActivity: 'Line up items in an AB pattern: fork, spoon, fork, spoon. Have the child continue it, then hide the last two and ask what comes next. Swap — the child builds a secret pattern for you to continue. Try an ABC pattern with three object types!',
+        explanation: 'A pattern is a rule that repeats. The repeating part is called the unit. AB patterns repeat two things; ABC patterns repeat three. Spotting and extending patterns is the very first step toward algebra and coding!',
+        extension: 'Make a body-movement pattern: clap, stomp, clap, stomp. Or: jump, turn, clap, jump, turn, clap. Can your partner copy the full pattern from start to finish?',
+      },
+
+      // ── 10 ── SHAPES & PATTERNS ───────────────────────────────────────
+      {
+        id: 'bridge-builders',
+        title: 'The Bridge Builders',
+        concept: 'Shapes, Structure & Strength',
+        theme: 'shapes-patterns',
+        materials: [
+          'Two stacks of books as bridge supports',
+          'Several sheets of cardstock or thin cardboard',
+          'Small toys to cross the bridge',
+        ],
+        script: `The Tiny Toy Village has a crisis! A river runs right through the middle of town — which is actually the gap between these two stacks of books — and the toys cannot cross! They need a BRIDGE. But bridges must be STRONG. A floppy flat piece of paper just bends and drops everyone in the river! Splash! Engineers know a secret: the way you fold and shape materials makes them much stronger. A flat paper is weak... but fold it and something amazing happens! Today YOU are the engineers of Tiny Toy Village. Your mission: build a bridge that actually holds your toys without bending. Let the engineering begin!`,
+        interactions: {
+          age3: {
+            label: 'For your 3-year-old',
+            prompts: [
+              'Is your flat paper bridge strong or wobbly? Push it gently — what happens?',
+              'Put one toy on. Did it hold? Try adding another one!',
+              'Now fold the paper and try again — is it stronger this time?',
+            ],
+          },
+          age5: {
+            label: 'For your 5-year-old',
+            prompts: [
+              'Why does folding make the paper stronger? What is different about it?',
+              'Try an accordion fold vs. a single fold — which holds more toys?',
+              'Can you engineer a bridge that holds five toys without bending at all?',
+            ],
+          },
+        },
+        physicalActivity: 'Stack 2–3 books on each side about 15 cm apart. Lay a flat sheet of cardstock across as a bridge. Test with a toy — it bends! Now fold the cardstock accordion-style (like a fan) and lay it across. Add toys one at a time and count how many it holds before bending.',
+        explanation: 'Flat paper bends because force pushes straight down through it. Accordion folds create ridges that redirect force sideways along the paper. This is why corrugated cardboard is so strong — and why bridge beams have special I-shapes!',
+        extension: 'Use only five pencils to build a bridge. Which arrangement is strongest — all laid parallel, or some crossing each other like an X?',
+      },
 
     ],
   },
