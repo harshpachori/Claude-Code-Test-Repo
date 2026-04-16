@@ -62,7 +62,6 @@ function render() {
   if (state.view === 'home')    app.innerHTML = renderHome()
   if (state.view === 'stories') app.innerHTML = renderStories()
   if (state.view === 'story')   app.innerHTML = renderStory()
-  attachHandlers()
 }
 
 // ── HOME VIEW ─────────────────────────────────────────────────────────────────
@@ -269,10 +268,6 @@ function renderStory() {
 
 // ── Event Delegation ──────────────────────────────────────────────────────────
 
-function attachHandlers() {
-  document.getElementById('app').addEventListener('click', handleClick)
-}
-
 function handleClick(e) {
   const btn = e.target.closest('[data-action]')
   if (!btn) return
@@ -335,4 +330,5 @@ function handleClick(e) {
 
 // ── Boot ──────────────────────────────────────────────────────────────────────
 
+document.getElementById('app').addEventListener('click', handleClick)
 render()
