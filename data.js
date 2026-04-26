@@ -1,380 +1,260 @@
-// Story-Based Learning Module — Data
-// To add a new module: push a new object into MODULES array.
-// WARNING: Never rename module.id or story.id after deployment — they are localStorage keys.
+// data.js — Nexus Banking Intelligence Platform · Mock Data
+// Real integration: replace these with API calls to your agentic backend
 
-const THEME_COLORS = {
-  'motion-speed':      '#f97316',
-  'water-floating':    '#0ea5e9',
-  'light-shadow':      '#eab308',
-  'counting-grouping': '#22c55e',
-  'shapes-patterns':   '#a855f7',
-}
+const ROLE_CONFIGS = {
+  rm: {
+    label: 'Relationship Manager', shortLabel: 'RM', colorClass: 'role-rm',
+    greeting: 'Good morning, Sarah', name: 'Sarah Chen', avatar: 'SC',
+    subtitle: '3 high-priority actions · 2 client meetings today',
+    placeholder: 'Ask about clients, opportunities, pipeline, market intel...',
+    suggestions: ['Show Amazon debt opportunities', 'Prep for Amazon earnings call', 'What cross-sell opportunities this week?', 'Draft outreach email to Andy Zhang'],
+  },
+  treasury: {
+    label: 'Payments/Treasury Specialist', shortLabel: 'Treasury', colorClass: 'role-treasury',
+    greeting: 'Good morning, Tom', name: 'Tom Walsh', avatar: 'TW',
+    subtitle: 'Amazon TMS opportunity flagged · $4.2M fee potential',
+    placeholder: 'Ask about cash positions, TMS, FX exposure, working capital...',
+    suggestions: ['Amazon treasury optimization', 'Model working capital bundle', 'FX hedging analysis for Amazon', 'Benchmark TMS ROI vs peers'],
+  },
+  merchant: {
+    label: 'Merchant Services', shortLabel: 'Merchant', colorClass: 'role-merchant',
+    greeting: 'Good morning, Mia', name: 'Mia Rodriguez', avatar: 'MR',
+    subtitle: 'Auth rate alert on Amazon Pay · Cross-sell via RM debt deal',
+    placeholder: 'Ask about merchant volumes, auth rates, processing, chargeback trends...',
+    suggestions: ['Amazon Pay volume trends', 'Auth rate improvement analysis', 'Bundle credit + processing proposal', 'Marketplace seller onboarding'],
+  },
+  ib: {
+    label: 'Investment Banking', shortLabel: 'IB', colorClass: 'role-ib',
+    greeting: 'Good morning, David', name: 'David Okafor', avatar: 'DO',
+    subtitle: 'Amazon M&A signal detected · IG debt market window open',
+    placeholder: 'Ask about M&A targets, capital markets, valuations, deal structuring...',
+    suggestions: ['Amazon M&A target screen', 'IG bond issuance timing', 'Amazon peer comps', 'Healthcare AI acquisition targets'],
+  },
+};
 
-const THEME_LABELS = {
-  'motion-speed':      'Motion & Speed',
-  'water-floating':    'Water & Floating',
-  'light-shadow':      'Light & Shadow',
-  'counting-grouping': 'Counting & Grouping',
-  'shapes-patterns':   'Shapes & Patterns',
-}
+const CLIENT_AMAZON = {
+  id: 'amazon', name: 'Amazon.com, Inc.', ticker: 'AMZN',
+  logoText: 'AMZ', logoColor: '#FF9900',
+  industry: 'E-Commerce / Cloud', hq: 'Seattle, WA',
+  employees: '1.54M', creditRating: 'AA-', relationship: 'Tier 1 Strategic',
+  since: '2008', walletShare: '8.3%',
+  financials: {
+    revenue: '$574B', revenueGrowth: '+12.3%', ebitda: '$82.7B',
+    ebitdaMargin: '14.4%', netIncome: '$30.4B', totalDebt: '$67.1B',
+    debtToEbitda: '0.81x', cash: '$86.8B', marketCap: '$1.94T',
+  },
+  payments: {
+    annualVolume: '$28.4B', monthlyVolume: '$2.37B', txnCount: '4.2B / yr',
+    avgTicket: '$67.50', chargebackRate: '0.08%', authRate: '96.9%', intlVolume: '38%',
+  },
+  treasury: {
+    dailyCash: '$12.4B', ccc: '28 days', liquidityBuffer: '$86.8B',
+    bankingRelationships: 14, hedgingProgram: 'Active FX + IR',
+  },
+  contacts: [
+    { name: 'Andy Zhang',   title: 'VP Corporate Treasury',          avatar: 'AZ', status: 'online'  },
+    { name: 'Lisa Park',    title: 'Director, Banking Relations',    avatar: 'LP', status: 'online'  },
+    { name: 'Marcus Webb',  title: 'SVP Finance & Accounting',       avatar: 'MW', status: 'away'    },
+    { name: 'Priya Sharma', title: 'Head of Merchant Financial Svcs',avatar: 'PS', status: 'offline' },
+  ],
+  activity: [
+    { type: 'news',    date: 'Apr 22', title: 'Amazon Q1\'26 earnings beat — AWS revenue +28% YoY',         sentiment: 'positive' },
+    { type: 'meeting', date: 'Apr 18', title: 'Treasury optimization review with Andy Zhang',                sentiment: 'neutral'  },
+    { type: 'news',    date: 'Apr 15', title: 'Amazon expands logistics network — $8.2B CAPEX plan',         sentiment: 'positive' },
+    { type: 'alert',   date: 'Apr 10', title: 'Credit facility renewal window opens in 90 days',             sentiment: 'alert'    },
+    { type: 'news',    date: 'Apr 8',  title: 'Amazon Pay reaches 200M active users globally',               sentiment: 'positive' },
+  ],
+  cashFlow: {
+    labels: ['Q2\'25','Q3\'25','Q4\'25','Q1\'26','Q2\'26E','Q3\'26E'],
+    operating: [18.2, 24.6, 31.4, 21.8, 22.1, 26.3],
+    free:      [5.8,  9.4,  12.8,  7.6,  5.3,  7.1],
+  },
+  revenue: {
+    labels: ['Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec','Jan','Feb','Mar'],
+    total:  [42.5,44.2,47.8,46.3,48.9,51.2,54.6,57.8,72.4,41.2,43.8,46.1],
+    aws:    [24.6,25.1,26.2,27.3,28.1,29.4,30.2,31.5,32.8,29.3,30.1,31.4],
+  },
+  paymentVol: {
+    labels: ['Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec','Jan','Feb','Mar'],
+    volume: [1.8,1.9,2.1,2.0,2.2,2.3,2.5,2.7,3.8,2.1,2.0,2.2],
+  },
+};
 
-const MODULES = [
+const OPPORTUNITIES = [
   {
-    id: 'science-adventures-1',
-    title: 'Science Adventures',
-    description: 'Explore motion, water, light, counting, and shapes through 10 hands-on stories using everyday household items.',
-    icon: '🔬',
-    stories: [
-
-      // ── 1 ── MOTION & SPEED ──────────────────────────────────────────
-      {
-        id: 'rolling-race',
-        title: 'The Rolling Race',
-        concept: 'Motion & Speed',
-        theme: 'motion-speed',
-        materials: [
-          'A hardcover book (for the ramp)',
-          'A small ball — marble, ping-pong ball, or bouncy ball',
-          'A larger ball — tennis ball or an orange',
-          'A smooth floor or table to roll on',
-        ],
-        script: `Once upon a time, two balls had a big argument — who was the faster roller? Big Bruno the tennis ball and Little Leo the marble both wanted to win. They found a ramp — a big book leaning against the sofa — and agreed: one race decides it all! Will Bruno win because he is bigger? Or Leo because he is smaller? Nobody knows until we try! Place both balls at the top of the ramp. Count down together: three, two, one — let go! Watch closely — who zooms to the bottom first? Try three races in a row. Is the winner always the same?`,
-        interactions: {
-          age3: {
-            label: 'For your 3-year-old',
-            prompts: [
-              'Point to the BIG ball. Now point to the SMALL ball.',
-              'Which one do YOU think will win? Point to it!',
-              'Let go! Did it roll all the way? Hooray!',
-            ],
-          },
-          age5: {
-            label: 'For your 5-year-old',
-            prompts: [
-              'Which ball do you predict will roll faster, and why?',
-              'What happens if we make the ramp steeper — does it change who wins?',
-              'Were you right? What surprised you?',
-            ],
-          },
-        },
-        physicalActivity: 'Lean a hardcover book against a sofa or wall to make a ramp. Each child picks a ball. Hold both balls at the top of the ramp together, count down from 3, then release at the same time. Race three times and keep score!',
-        explanation: 'Both balls roll because gravity pulls them down the slope. The winner depends on weight, size, and smoothness. Round things roll well — that is why wheels are round!',
-        extension: 'Try rolling a crayon, a block, and a sock down the ramp. Which rolls best? Why does shape matter?',
-      },
-
-      // ── 2 ── MOTION & SPEED ──────────────────────────────────────────
-      {
-        id: 'falling-friends',
-        title: 'The Falling Friends',
-        concept: 'Gravity & Air Resistance',
-        theme: 'motion-speed',
-        materials: [
-          'One sheet of paper',
-          'A hardcover book',
-        ],
-        script: `Meet Penny the paper and Harry the heavy book! They are having a jumping contest from the edge of the table. Penny says: "I will win — I am light and floaty!" Harry says: "No way — I am heavy so I will zoom down fast!" Hmm, who is right? Let us drop them at the exact same time and see! Now here is the twist — what if we scrunch Penny up into a tiny paper ball first? Will scrunchy Penny fall faster or slower? You are the scientists today. Make your prediction first — then let us find out together!`,
-        interactions: {
-          age3: {
-            label: 'For your 3-year-old',
-            prompts: [
-              'Scrunch the paper into a ball — squeeze it tight! How does it feel?',
-              'Drop both at the same time! Which one landed first?',
-              'Is the paper ball heavy or light? Feel it in your hand!',
-            ],
-          },
-          age5: {
-            label: 'For your 5-year-old',
-            prompts: [
-              'Predict: will flat paper or a paper ball fall faster?',
-              'Why do you think the flat paper falls so slowly?',
-              'What changed about the paper when you scrunched it up?',
-            ],
-          },
-        },
-        physicalActivity: 'Stand safely on a chair or step. Hold a flat sheet of paper in one hand and a book in the other. Drop both at the exact same time. Observe! Then crumple the paper into a tight ball and drop again alongside the book. Compare the two results.',
-        explanation: 'Gravity pulls everything down at the same rate. But flat paper has a large surface that catches air, slowing it down. Scrunching reduces that surface — less air resistance means it falls faster. This is why parachutes work!',
-        extension: 'Make a tiny parachute: tie a small toy to a circle of paper with four strings. Does it fall slower than dropping the toy alone?',
-      },
-
-      // ── 3 ── WATER & FLOATING ─────────────────────────────────────────
-      {
-        id: 'captain-cork',
-        title: 'Captain Cork and the Sinking Stone',
-        concept: 'Floating & Sinking',
-        theme: 'water-floating',
-        materials: [
-          'A large bowl filled with water',
-          'A cork or bottle cap',
-          'A small stone or coin',
-          'A leaf, a grape, and a piece of foam — or whatever you can find',
-        ],
-        script: `Welcome aboard! I am Captain Cork, and I live on the water! I bob up and down all day — it is so wonderful! But my friend Captain Stone always goes straight to the bottom. Plop! He does not mind — he loves it down there. Today we are exploring a new ocean together — which is actually your big bowl of water! We brought along some new friends: a leaf, a grape, a coin, and something YOU pick from the kitchen! But before anyone jumps in, I need YOUR help as my scientist. Look at each item — will it float like me, or sink like Captain Stone? Make your guess, then drop it in!`,
-        interactions: {
-          age3: {
-            label: 'For your 3-year-old',
-            prompts: [
-              'Pick up the stone. Is it heavy or light in your hand?',
-              'Drop it in! Did it float or sink? Point and tell me!',
-              'Now the cork — float or sink? Were you right?',
-            ],
-          },
-          age5: {
-            label: 'For your 5-year-old',
-            prompts: [
-              'Before each item: predict float or sink — and say why you think so.',
-              'After testing all items: sort them into two groups — floaters and sinkers.',
-              'What do all the floaters have in common?',
-            ],
-          },
-        },
-        physicalActivity: 'Fill a large bowl with water. For each item, first predict (thumbs up = float, thumbs down = sink), then gently drop it in and observe. After testing everything, group results into floaters and sinkers on the table beside the bowl.',
-        explanation: 'Objects float when they are less dense than water — lighter for their size. Heavy compact things sink. Shape matters too — the same lump of clay that sinks as a ball can float when shaped into a boat!',
-        extension: 'Shape a piece of aluminum foil into a tiny boat. Load it with pennies one at a time. How many can it hold before it sinks?',
-      },
-
-      // ── 4 ── WATER & FLOATING ─────────────────────────────────────────
-      {
-        id: 'wallys-water-journey',
-        title: "Wally's Water Journey",
-        concept: 'Volume & Container Shapes',
-        theme: 'water-floating',
-        materials: [
-          'A large cup or jug',
-          'A small narrow cup',
-          'A wide shallow bowl',
-          'Water',
-        ],
-        script: `Wally the water drop lives in a big cup with all his thousands of friends — splash, splash, splash! One day Wally hears about a tiny apartment in the small cup across the room. "Let us all move!" says Wally. But his friends are worried. "We are SO many — will we all fit in that tiny place?" The big cup is like a mansion and the small cup is like a cozy little cottage. What do you think happens when we pour everyone from the mansion into the cottage? Will they all squeeze in and be cozy? Or will some water drops have to wait outside? You are the moving crew today — let us find out!`,
-        interactions: {
-          age3: {
-            label: 'For your 3-year-old',
-            prompts: [
-              'Which cup is BIG? Which is small? Show me with your hands!',
-              'Pour very slowly... watch the water rise up and up!',
-              'Uh oh — what happened? Where did the extra water go?',
-            ],
-          },
-          age5: {
-            label: 'For your 5-year-old',
-            prompts: [
-              'Predict: will ALL the water fit in the small cup?',
-              'Now pour from the small cup into the wide bowl. What do you notice?',
-              'Is there MORE water in the big cup — or is it the same amount?',
-            ],
-          },
-        },
-        physicalActivity: 'Fill a large cup with water. Over a bowl, slowly pour it into the small cup and observe. Then pour from the small cup into the wide shallow bowl. Notice how the water looks totally different — high and narrow vs. wide and shallow — even though it is the same water!',
-        explanation: 'Water takes the shape of any container, but the total amount stays exactly the same. High in a narrow cup or spread wide in a bowl — it is still the same water. Scientists call this conservation of volume!',
-        extension: 'Use a spoon to transfer water one spoonful at a time. How many spoonfuls fill the small cup? How many fill the big cup? Write the numbers down!',
-      },
-
-      // ── 5 ── LIGHT & SHADOW ───────────────────────────────────────────
-      {
-        id: 'shadow-zoo',
-        title: 'The Shadow Zoo',
-        concept: 'Light & Shadows',
-        theme: 'light-shadow',
-        materials: [
-          'A flashlight or phone torch',
-          'A white wall or a hanging white bedsheet',
-          'Your hands!',
-        ],
-        script: `Shhhh — can you hear that? The Shadow Zoo is opening tonight! This is the most magical zoo in the world. You do not need tickets or a map — just your HANDS and a light! Shadow animals live only in the dark. When light shines from behind you, your hands make mysterious creatures appear on the wall! There is Shadow Dog, Shadow Bunny, Shadow Bird! But tonight the zoo needs NEW animals — strange creatures no one has ever seen before. And here is the big mystery: when you move your hands CLOSER to the flashlight, does your shadow animal grow bigger or get smaller? You are the Shadow Zookeeper — let us find out!`,
-        interactions: {
-          age3: {
-            label: 'For your 3-year-old',
-            prompts: [
-              'Can you make your shadow HUGE? Now make it tiny!',
-              'Point to the shadow bunny on the wall!',
-              'Can you make your shadow wave hello to me?',
-            ],
-          },
-          age5: {
-            label: 'For your 5-year-old',
-            prompts: [
-              'Move your hands closer to the light — what happens to the shadow?',
-              'Why does the shadow grow bigger when you are closer to the light?',
-              'Can you overlap two hand shadows to make a completely new animal?',
-            ],
-          },
-        },
-        physicalActivity: 'Dim or darken the room. Shine a flashlight at a blank wall from about 1 metre away. Make animal shapes with your hands between the light and the wall. Then slowly move your hands closer to the flashlight and farther away — observe how the shadow size changes each time.',
-        explanation: 'Shadows form when objects block light. Light travels in perfectly straight lines and cannot bend around things. Move closer to the light source and you block a bigger cone of light — making a much larger shadow on the wall!',
-        extension: 'Set up two flashlights from different angles. What happens to your shadow when two lights shine on you at once? Can you make a shadow with no hard edges?',
-      },
-
-      // ── 6 ── LIGHT & SHADOW ───────────────────────────────────────────
-      {
-        id: 'sunny-spot-detectives',
-        title: 'Sunny Spot Detectives',
-        concept: "Moving Light & Earth's Rotation",
-        theme: 'light-shadow',
-        materials: [
-          'A sunny window',
-          'Masking tape or chalk',
-          'Paper and a pencil',
-          'A clock or phone timer',
-        ],
-        script: `Agent alert! The Sunbeam Family is visiting your home today! They travelled 150 million kilometres from the sun just to peek through your window. When they arrive, they leave glowing golden patches on your floor. But here is the mystery: the Sunbeam Family NEVER stays still! They are explorers, always creeping somewhere new. If you mark exactly where a sunny patch is right now and come back in 15 minutes — will it still be there? Or will it have moved to a new spot? Your mission is to TRACK the Sunbeam Family. Place your tape, set your timer, and investigate. Where do they go?`,
-        interactions: {
-          age3: {
-            label: 'For your 3-year-old',
-            prompts: [
-              'Step into the sunny spot! Is it warm or cool on your feet?',
-              'Make a shadow inside the sunny patch!',
-              'Come back later — is the sunny spot in the same place, or did it move?',
-            ],
-          },
-          age5: {
-            label: 'For your 5-year-old',
-            prompts: [
-              'Trace the outline of the sunny patch with tape. Note the exact time.',
-              'Come back in 15 minutes — how far has it moved? Which direction?',
-              'Can you predict where it will be in another 15 minutes before checking?',
-            ],
-          },
-        },
-        physicalActivity: 'Find a sunny patch on the floor or wall. Carefully outline it with tape. Write the time on a slip of paper beside it. Come back every 15 minutes and trace again — compare how far the patch has traveled and in which direction.',
-        explanation: "The sun seems to move because Earth is spinning! As our planet rotates, the angle sunlight enters through windows slowly changes. Sunny patches creep across the floor all day — they are nature's own clock!",
-        extension: 'Check your sunny patch every hour for three hours. Draw a simple map of its journey. Can you predict exactly where it will be before you check?',
-      },
-
-      // ── 7 ── COUNTING & GROUPING ──────────────────────────────────────
-      {
-        id: 'great-sock-sort',
-        title: 'The Great Sock Sort',
-        concept: 'Sorting & Grouping',
-        theme: 'counting-grouping',
-        materials: [
-          'A pile of 10 to 14 mixed socks from the laundry',
-        ],
-        script: `TORNADO ALERT! A terrible sock tornado hit the drawer last night and now all the socks are completely mixed up! Blue socks, stripy socks, tiny baby socks, big grown-up socks — all tumbled together in one confused pile. The socks are very sad! Each sock is missing its partner. A sock family is two socks that match — same colour, same size, same pattern! Can you dig through the pile, find all the sock families, and reunite them? And here is your bonus challenge: once you have found every family, COUNT how many pairs you made. How many sock families live in this house? Ready, sock detective? Go!`,
-        interactions: {
-          age3: {
-            label: 'For your 3-year-old',
-            prompts: [
-              'Find a blue sock! Now find its matching partner!',
-              'Put the matching socks together — great detective work!',
-              "How many pairs did we make? Let's count together: 1, 2, 3...",
-            ],
-          },
-          age5: {
-            label: 'For your 5-year-old',
-            prompts: [
-              'Sort ALL the socks by colour first — how many colour groups do you get?',
-              'Now sort them again by size. Do you get the same number of groups?',
-              'Which sorting rule — colour, size, or pattern — gives the most groups?',
-            ],
-          },
-        },
-        physicalActivity: 'Dump a laundry basket of mixed socks on the floor. Sort into matched pairs and count the total. Then challenge: re-sort all of them by colour only, then by size only. Notice how the same socks give different groupings depending on the rule!',
-        explanation: 'Sorting means grouping things by a shared rule. Counting pairs means counting by 2s. The same objects can be organised many different ways depending on the rule you choose — this is how databases and libraries are built!',
-        extension: 'Sort the socks three ways at once: colour, size, AND pattern. Which method creates the most groups? Which gives the fewest?',
-      },
-
-      // ── 8 ── COUNTING & GROUPING ──────────────────────────────────────
-      {
-        id: 'royal-share-out',
-        title: 'The Royal Share-Out',
-        concept: 'Equal Sharing & Division',
-        theme: 'counting-grouping',
-        materials: [
-          '10 to 15 small snacks — grapes, raisins, or crackers',
-          'Two small plates or bowls',
-        ],
-        script: `Hear ye, hear ye! Welcome to Counting Kingdom! The Royal Chef has a big pile of grapes and must split them PERFECTLY between Prince Pip and Princess Pearl. The royal rule is strict: both royals must receive EXACTLY the same amount. Not one more, not one less! If Pearl gets more, Pip will be very sad. Can YOU be the Royal Distributor today? The magic move is: one for Pip, one for Pearl, one for Pip, one for Pearl — all the way until the pile is gone! But what if one grape is left over at the very end? What should the Royal Distributor do with it? That is today's royal puzzle!`,
-        interactions: {
-          age3: {
-            label: 'For your 3-year-old',
-            prompts: [
-              'Give one to THIS plate, one to THAT plate. Keep going!',
-              'Are both plates the same now? Count them together!',
-              'Is it fair? Does each royal have the same amount?',
-            ],
-          },
-          age5: {
-            label: 'For your 5-year-old',
-            prompts: [
-              'Count the total snacks first. If there are 10, how many will each royal get?',
-              'Try 11 snacks — does it work out evenly? What is left over?',
-              'Now share among THREE royals using three plates. Which totals divide perfectly?',
-            ],
-          },
-        },
-        physicalActivity: 'Place 10 to 14 small snacks in a pile. Distribute them one at a time, alternating between two plates. Count each plate at the end and compare. Discuss what to do with any leftover. Then try sharing among three plates!',
-        explanation: 'Sharing equally is how division works! One-for-you one-for-me divides by 2. Any leftover is called a remainder. Ten divided by 2 gives 5 each with no remainder. Eleven gives 5 each with 1 left over!',
-        extension: 'Try the royal share-out with three plates. Use 9, 10, and 11 snacks. Which total divides perfectly with nothing left over?',
-      },
-
-      // ── 9 ── SHAPES & PATTERNS ────────────────────────────────────────
-      {
-        id: 'zigzag-pattern-road',
-        title: "Zigzag's Pattern Road",
-        concept: 'Patterns & Sequences',
-        theme: 'shapes-patterns',
-        materials: [
-          'Six to ten small items of two different types',
-          'For example: spoons and forks, toy cars and blocks, or shoes and books',
-        ],
-        script: `Zigzag the Zebra is building the most beautiful road in the jungle! But it is not just any road — it follows a SECRET PATTERN. Every step goes: spoon, fork, spoon, fork, spoon, fork! Once you know the rule, you can predict what comes next! Zigzag needs road builders today. Can you lay out the items and keep the pattern going all the way to the end? And here is the real challenge: can you invent your OWN secret pattern using different items? Maybe big, small, big, small? Or red, blue, green, red, blue, green? Once you build it, hide the last two pieces and see if your partner can figure out what goes there. Ready, pattern builder?`,
-        interactions: {
-          age3: {
-            label: 'For your 3-year-old',
-            prompts: [
-              'Spoon... fork... spoon... what comes next? YOU put it down!',
-              'Point along the whole road — spoon, fork, spoon, fork!',
-              'Can you copy my pattern using completely different toys?',
-            ],
-          },
-          age5: {
-            label: 'For your 5-year-old',
-            prompts: [
-              'Make a pattern using THREE kinds of objects instead of just two.',
-              'Hide the last item and ask your partner to guess what it must be.',
-              'Can you make a pattern using SIZE — big, small, big, small — instead of type?',
-            ],
-          },
-        },
-        physicalActivity: 'Line up items in an AB pattern: fork, spoon, fork, spoon. Have the child continue it, then hide the last two and ask what comes next. Swap — the child builds a secret pattern for you to continue. Try an ABC pattern with three object types!',
-        explanation: 'A pattern is a rule that repeats. The repeating part is called the unit. AB patterns repeat two things; ABC patterns repeat three. Spotting and extending patterns is the very first step toward algebra and coding!',
-        extension: 'Make a body-movement pattern: clap, stomp, clap, stomp. Or: jump, turn, clap, jump, turn, clap. Can your partner copy the full pattern from start to finish?',
-      },
-
-      // ── 10 ── SHAPES & PATTERNS ───────────────────────────────────────
-      {
-        id: 'bridge-builders',
-        title: 'The Bridge Builders',
-        concept: 'Shapes, Structure & Strength',
-        theme: 'shapes-patterns',
-        materials: [
-          'Two stacks of books as bridge supports',
-          'Several sheets of cardstock or thin cardboard',
-          'Small toys to cross the bridge',
-        ],
-        script: `The Tiny Toy Village has a crisis! A river runs right through the middle of town — which is actually the gap between these two stacks of books — and the toys cannot cross! They need a BRIDGE. But bridges must be STRONG. A floppy flat piece of paper just bends and drops everyone in the river! Splash! Engineers know a secret: the way you fold and shape materials makes them much stronger. A flat paper is weak... but fold it and something amazing happens! Today YOU are the engineers of Tiny Toy Village. Your mission: build a bridge that actually holds your toys without bending. Let the engineering begin!`,
-        interactions: {
-          age3: {
-            label: 'For your 3-year-old',
-            prompts: [
-              'Is your flat paper bridge strong or wobbly? Push it gently — what happens?',
-              'Put one toy on. Did it hold? Try adding another one!',
-              'Now fold the paper and try again — is it stronger this time?',
-            ],
-          },
-          age5: {
-            label: 'For your 5-year-old',
-            prompts: [
-              'Why does folding make the paper stronger? What is different about it?',
-              'Try an accordion fold vs. a single fold — which holds more toys?',
-              'Can you engineer a bridge that holds five toys without bending at all?',
-            ],
-          },
-        },
-        physicalActivity: 'Stack 2–3 books on each side about 15 cm apart. Lay a flat sheet of cardstock across as a bridge. Test with a toy — it bends! Now fold the cardstock accordion-style (like a fan) and lay it across. Add toys one at a time and count how many it holds before bending.',
-        explanation: 'Flat paper bends because force pushes straight down through it. Accordion folds create ridges that redirect force sideways along the paper. This is why corrugated cardboard is so strong — and why bridge beams have special I-shapes!',
-        extension: 'Use only five pencils to build a bridge. Which arrangement is strongest — all laid parallel, or some crossing each other like an X?',
-      },
-
+    id: 'opp-001', clientId: 'amazon',
+    type: 'Debt Financing', subType: 'Revolving Credit Facility',
+    title: 'Amazon $5B Revolving Credit Facility',
+    status: 'Active', priority: 'high', stage: 'Proposal',
+    fitScore: 92, probability: 68,
+    revenue: '$18.5M', size: '$5,000,000,000', tenor: '5-Year',
+    closingDate: 'Jul 30, 2026',
+    description: 'Amazon\'s $3B revolving credit facility expires in 8 months. They\'ve signaled interest in upsizing to $5B given expanded CAPEX for logistics and AWS data centers. RM Sarah Chen flagged an informal process — 3-week window to submit indicative terms.',
+    terms: { pricing: 'SOFR + 65bps', fee: '28bps commitment fee', covenants: 'Net Leverage < 3.0x, Interest Coverage > 4.0x' },
+    crossSell: [
+      { type: 'Treasury Management', value: '$4.2M',  fit: 87, desc: 'Consolidated TMS replacing 14 fragmented banking relationships. Estimated $2.1M efficiency savings returned to client.' },
+      { type: 'Merchant Services',   value: '$8.1M',  fit: 94, desc: 'End-to-end Amazon Pay processing. 8bps rate improvement on $28.4B volume = $22.7M savings for Amazon.' },
+      { type: 'FX & Hedging',        value: '$2.8M',  fit: 78, desc: 'Structured FX program covering Amazon\'s 38% international revenue — $10B+ annual exposure.' },
+      { type: 'Commercial Cards',    value: '$1.4M',  fit: 71, desc: 'P-card program for Amazon\'s $28B+ annual procurement spend with rebate optimization.' },
+    ],
+    aiInsights: [
+      { type: 'market',      icon: '📊', text: 'Amazon\'s debt/EBITDA of 0.81x is well below peer median of 1.24x — substantial capacity for a $5B facility without rating pressure.' },
+      { type: 'timing',      icon: '⏱',  text: 'Q2 is when Amazon\'s treasury reviews banking relationships. Initiating 12 weeks early gives first-mover advantage over Goldman.' },
+      { type: 'competitive', icon: '⚔️', text: 'Goldman pre-pitched last week per intel. JPMorgan has incumbency. Differentiate via bundled platform + faster execution timeline.' },
+      { type: 'risk',        icon: '⚠️', text: 'AWS growth deceleration risk from cloud competition. Structure with flex covenant provisions for CAPEX-heavy Q3-Q4 seasonality.' },
+    ],
+    clientQuestions: [
+      'What are Amazon\'s primary objectives for this facility — liquidity backstop, acquisition financing, or working capital flexibility?',
+      'Is there flexibility on the $5B target, or is that a firm internal budget number?',
+      'How is treasury thinking about bank group composition — consolidating or expanding from current 14?',
+      'What\'s the timeline pressure — does the new facility need to be in place before the existing one expires or earlier?',
+      'Is the treasury team open to exploring integrated pricing across credit + treasury + payments?',
+    ],
+    team: [
+      { name: 'Sarah Chen',    role: 'Relationship Manager', avatar: 'SC', status: 'online'  },
+      { name: 'James Park',    role: 'DCM Coverage',         avatar: 'JP', status: 'online'  },
+      { name: 'Mia Rodriguez', role: 'Merchant Services',    avatar: 'MR', status: 'away'    },
+      { name: 'Tom Walsh',     role: 'Treasury Solutions',   avatar: 'TW', status: 'offline' },
     ],
   },
-]
+];
+
+const WIDGETS = {
+  rm: [
+    { id:'w1', priority:'high',   icon:'alert',     badge:'Urgent',       badgeHex:'#ef4444',
+      title:'Amazon Credit Renewal — Action Required',
+      desc:'Facility expires in 8 months. Goldman pre-pitched last week. 3-week window to submit indicative terms.',
+      action:'View Opportunity', target:'opportunity' },
+    { id:'w2', priority:'high',   icon:'trending',  badge:'AI Insight',   badgeHex:'#3b82f6',
+      title:'Amazon FCF dip — Liquidity bundle window open',
+      desc:'Q2\'26 FCF est. $5.3B vs $12.8B in Q4\'25. Ideal moment to pitch TMS + commercial card bundle. 14% efficiency gain modeled.',
+      action:'Build Treasury Bundle', target:'opportunity' },
+    { id:'w3', priority:'medium', icon:'calendar',  badge:'Today',        badgeHex:'#10b981',
+      title:'Amazon Q1 Earnings Call — 2:30 PM',
+      desc:'AWS +28% YoY. 3 talking points pre-loaded. Draft follow-up email to Andy Zhang ready for review.',
+      action:'View Prep Brief', target:'client360' },
+    { id:'w4', priority:'low',    icon:'users',     badge:'Collaborate',  badgeHex:'#8b5cf6',
+      title:'Merchant team flagged $8.1M cross-sell on Amazon Pay',
+      desc:'Mia Rodriguez identified payment processing opportunity linked to your credit deal. 94% fit score.',
+      action:'Open War Room', target:'warroom' },
+  ],
+  treasury: [
+    { id:'w5', priority:'high',   icon:'dollar',    badge:'Hot Lead',     badgeHex:'#f59e0b',
+      title:'Amazon TMS Optimization — $4.2M Opportunity',
+      desc:'Amazon\'s TMS is fragmented across 14 banks. Consolidated platform saves $2.1M ops cost + full cash visibility on $86.8B position.',
+      action:'Build Proposal', target:'opportunity' },
+    { id:'w6', priority:'high',   icon:'trending',  badge:'AI Insight',   badgeHex:'#3b82f6',
+      title:'Amazon Q2 FCF dip — Working capital pitch window',
+      desc:'FCF drops 58% vs Q4\'25 peak. Commercial card + supply chain finance bundle modeled at $340M optimization potential.',
+      action:'View Analysis', target:'client360' },
+    { id:'w7', priority:'medium', icon:'activity',  badge:'Market Alert', badgeHex:'#f59e0b',
+      title:'Fed hold + forward guidance — FX hedging review',
+      desc:'Amazon\'s 38% intl revenue faces rising USD/EUR basis risk. FX hedging review = $2.8M advisory fee opportunity.',
+      action:'View FX Analysis', target:'client360' },
+  ],
+  merchant: [
+    { id:'w8', priority:'high',   icon:'link',      badge:'Cross-sell',   badgeHex:'#8b5cf6',
+      title:'Amazon Debt Deal → Merchant Entry Point',
+      desc:'RM\'s $5B credit deal opens door for Amazon Pay processing. $28.4B annual volume at risk. 94% fit, $8.1M revenue.',
+      action:'Collaborate with RM', target:'warroom' },
+    { id:'w9', priority:'medium', icon:'trending',  badge:'Growth Signal',badgeHex:'#10b981',
+      title:'340K new Amazon Marketplace sellers Q1\'26',
+      desc:'Each needs processing, instant settlements, fraud protection. Bundle opportunity: $1.2B+ potential TPV.',
+      action:'View Marketplace Analysis', target:'client360' },
+    { id:'w10',priority:'medium', icon:'alert',     badge:'Perf Alert',   badgeHex:'#f59e0b',
+      title:'Amazon Pay auth rate dipped 0.3% — Pitch routing optimization',
+      desc:'97.2% → 96.9% WoW. Below 97.5% benchmark. Root cause: network routing change. Our platform: 97.8%.',
+      action:'View Auth Analysis', target:'client360' },
+  ],
+  ib: [
+    { id:'w11',priority:'high',   icon:'trending',  badge:'M&A Intel',    badgeHex:'#8b5cf6',
+      title:'Amazon M&A Signal — Healthcare AI Sector',
+      desc:'$8.2B CAPEX + AWS healthcare hiring surge suggests acquisition. 3 targets identified: AI diagnostics, Epic competitor, Nuance spinoff.',
+      action:'View M&A Brief', target:'opportunity' },
+    { id:'w12',priority:'medium', icon:'activity',  badge:'Market Window', badgeHex:'#10b981',
+      title:'IG spreads at 6-month tights — Bond issuance window',
+      desc:'Amazon AA- ideal for 10/30yr issuance. Estimated $180M savings vs 2025 on a $3B deal.',
+      action:'View Market Analysis', target:'client360' },
+  ],
+};
+
+const WAR_ROOM_MESSAGES = [
+  { id:1, author:'Sarah Chen',    avatar:'SC', role:'RM',      time:'9:42 AM',
+    text:'Just spoke with Andy Zhang — Amazon is open to an upsized facility. Informal process, 3-week window to submit initial terms. This is our shot.', isAI:false },
+  { id:2, author:'James Park',    avatar:'JP', role:'DCM',     time:'9:45 AM',
+    text:'On it. Pulling IG revolver comps in the $3–7B range now. Sweet spot for AA- credits today is SOFR + 60–70bps. We can be very competitive.', isAI:false },
+  { id:3, author:'Nexus AI',      avatar:'AI', role:'AI',      time:'9:46 AM',
+    text:'Market comps: Meta $5B revolver (SOFR+62bps, Nov\'25) · Microsoft $4B (SOFR+58bps, Jan\'26). Amazon leverage profile is closest to Microsoft. Recommend targeting SOFR+63bps, 28bp commitment fee — competitive vs. Goldman while protecting margin.', isAI:true },
+  { id:4, author:'Mia Rodriguez', avatar:'MR', role:'Merchant',time:'9:51 AM',
+    text:'If we bundle the credit facility with Amazon Pay processing, I can offer guaranteed auth rate improvements to 97.8%. That\'s a tangible $45M revenue lift for Amazon. That\'s our differentiator.', isAI:false },
+  { id:5, author:'Tom Walsh',     avatar:'TW', role:'Treasury',time:'9:58 AM',
+    text:'Modeled the TMS component — consolidating their cash management saves Amazon $2.1M annually in ops costs. Makes our credit pricing look even more attractive net-net. Should lead with bundled economics.', isAI:false },
+  { id:6, author:'Nexus AI',      avatar:'AI', role:'AI',      time:'10:02 AM',
+    text:'Bundle Impact: Credit ($18.5M) + Treasury ($4.2M) + Merchant ($8.1M) + FX ($2.8M) = $33.6M total revenue. Client saves $4.2M vs market rates. This bundle has 23% higher win probability vs credit-only based on similar deal patterns.', isAI:true },
+  { id:7, author:'Sarah Chen',    avatar:'SC', role:'RM',      time:'10:05 AM',
+    text:'Perfect. James — draft term sheet by Thursday EOD. Tom — TMS ROI in 3 slides. Mia — auth rate benchmarking deck. I\'ll coordinate with the client and set up the formal pitch for next week.', isAI:false },
+];
+
+const COPILOT_RESPONSES = {
+  amazon_debt: {
+    summary: 'Amazon $5B Revolving Credit Facility — Strategic Analysis',
+    confidence: 92,
+    cards: [
+      { icon:'💼', label:'Deal Size',           value:'$5.0B',    desc:'Upsizing from $3B driven by CAPEX expansion. Indicative pricing: SOFR + 65bps. Our margin: ~$18.5M annually.', color:'blue',   actions:['View Opportunity','Generate Term Sheet'] },
+      { icon:'🔗', label:'Bundle Revenue Lift',  value:'+$15.1M',  desc:'Adding treasury + merchant + FX to credit deal: $33.6M total vs $18.5M credit-only. Win probability +23%.', color:'green',  actions:['Simulate Bundle','Build Proposal'] },
+      { icon:'⚔️', label:'Competitive Position', value:'2nd / 3',  desc:'Goldman pre-pitched. JPMorgan has incumbency. Differentiator: integrated platform, bundled economics, faster execution.', color:'amber',  actions:['View Intel','Draft Win Strategy'] },
+    ],
+    nextActions: [
+      'Schedule call with Andy Zhang — 2 open slots this week (Tue 3pm, Thu 11am)',
+      'Generate bundled term sheet: credit + treasury + payments integrated pricing',
+      'Loop Mia Rodriguez (Merchant) + Tom Walsh (Treasury) into formal pitch',
+      'Review Q1\'26 earnings transcript for capital deployment signals',
+    ],
+  },
+  treasury: {
+    summary: 'Amazon Treasury Optimization — AI Analysis',
+    confidence: 87,
+    cards: [
+      { icon:'🏦', label:'TMS Opportunity',      value:'$4.2M',    desc:'14 fragmented banking relationships → consolidated platform. Returns $2.1M in efficiency savings to Amazon.', color:'green',  actions:['Build TMS Proposal','Model ROI'] },
+      { icon:'💧', label:'Working Capital Gap',   value:'$340M',    desc:'Supply chain finance + commercial card + accelerated receivables. Q2 FCF dip is the pitch trigger.', color:'blue',   actions:['Model Bundle','Schedule Review'] },
+    ],
+    nextActions: [
+      'Request Amazon\'s current TMS RFP timeline from Lisa Park',
+      'Prepare 8-month payback period model for treasury consolidation',
+      'Connect Tom Walsh to lead the treasury solutions proposal',
+    ],
+  },
+  merchant: {
+    summary: 'Amazon Payment Processing — Opportunity Assessment',
+    confidence: 94,
+    cards: [
+      { icon:'💳', label:'Processing Volume',     value:'$28.4B',   desc:'Fragmented processor stack → consolidate to our platform. 8bps rate improvement = $22.7M annual savings for Amazon.', color:'blue',   actions:['View Merchant Opp','Build Proposal'] },
+      { icon:'📈', label:'Auth Rate Improvement', value:'+0.9%',    desc:'Our routing: 97.8% vs Amazon\'s current 96.9%. Each 0.1% improvement = ~$28.4M in recovered sales.', color:'green',  actions:['Run Auth Analysis','Draft Pitch'] },
+    ],
+    nextActions: [
+      'Request processing data from Priya Sharma (Head, Merchant Financial Services)',
+      'Prepare auth rate benchmarking report vs industry peers',
+      'Coordinate with RM Sarah Chen on bundled credit + payments pitch timing',
+    ],
+  },
+  default: {
+    summary: 'Amazon.com — Relationship Intelligence Summary',
+    confidence: 88,
+    cards: [
+      { icon:'⭐', label:'Relationship Score',    value:'92/100',   desc:'Tier 1 Strategic. $33.6M revenue potential across credit, treasury, merchant, and FX. Wallet share currently 8.3%.', color:'blue',   actions:['Open Client 360','View Pipeline'] },
+      { icon:'🎯', label:'Top Opportunity',        value:'$5B Deal', desc:'Credit facility renewal in 8 months. Bundle with treasury + merchant services to maximize win probability.', color:'green',  actions:['View Opportunity','Build Proposal'] },
+    ],
+    nextActions: [
+      'Review Q1\'26 earnings highlights — AWS +28% opens multiple product conversations',
+      'Schedule quarterly review with Andy Zhang and Lisa Park',
+      'Prepare integrated banking proposal with bundled economics',
+    ],
+  },
+};
+
+const RECENT_CLIENTS = [
+  { id:'amazon',    name:'Amazon',    ticker:'AMZN', industry:'E-Commerce / Cloud', rating:'AA-', logo:'AMZ', logoColor:'#FF9900' },
+  { id:'microsoft', name:'Microsoft', ticker:'MSFT', industry:'Cloud / Software',   rating:'AAA', logo:'MSF', logoColor:'#00a4ef' },
+  { id:'walmart',   name:'Walmart',   ticker:'WMT',  industry:'Retail',             rating:'AA',  logo:'WMT', logoColor:'#007dc6' },
+  { id:'fedex',     name:'FedEx',     ticker:'FDX',  industry:'Logistics',          rating:'BBB+',logo:'FDX', logoColor:'#4d148c' },
+];
