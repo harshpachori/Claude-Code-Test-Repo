@@ -546,63 +546,290 @@ const CopilotResponse = ({ resp, onNavigate, setModal }) => {
   );
 };
 
-// ── HOME VIEW ──────────────────────────────────────────────────────────────
-const HomeView = ({ role, setView, setModal }) => {
+// ── VIEW MODE TOGGLE ───────────────────────────────────────────────────────
+const ViewToggle = ({ mode, setMode }) => (
+  <div className="inline-flex items-center bg-slate-100 dark:bg-slate-800 rounded-xl p-1 gap-1">
+    {[['today', '📅 Today'], ['feed', '⚡ Feed']].map(([id, label]) => (
+      <button key={id} onClick={() => { setMode(id); localStorage.setItem('nexus_view_mode', id); }}
+        className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${mode === id ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-slate-100 shadow-sm' : 'text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-300'}`}>
+        {label}
+      </button>
+    ))}
+  </div>
+);
+
+// ── TODAY VIEW ─────────────────────────────────────────────────────────────
+const TodayView = ({ role, setView, setModal, resp, loading, onSubmit }) => {
   const cfg = ROLE_CONFIGS[role];
+  const briefing = AI_BRIEFING[role];
+  const now = new Date();
+  const hour = now.getHours();
+  const greeting = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
+  const dateStr = now.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+  const scheduleTypeColor = { internal: '#3b82f6', client: '#10b981', market: '#f59e0b' };
+
+  const handleAction = (target) => {
+    if (target === 'warroom' || target === 'simulate') setModal(target);
+    else if (target === 'proposal') setModal('proposal');
+    else if (target === 'email') setModal('email');
+    else if (target === 'opportunity') setView('opportunity');
+    else setView('client360');
+  };
+
+  return (
+    <div className="flex flex-1 min-h-0 overflow-hidden">
+      {/* ── Main Column ── */}
+      <div className="flex-1 overflow-y-auto px-6 py-6">
+        <div className="max-w-2xl mx-auto space-y-6">
+
+          {/* Header */}
+          <div>
+            <p className="text-xs text-slate-400 dark:text-slate-500 mb-1">{dateStr}</p>
+            <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">{greeting}, {cfg.name.split(' ')[0]}</h1>
+            <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">{cfg.subtitle}</p>
+          </div>
+
+          {/* AI Briefing Card */}
+          <div className="bg-gradient-to-br from-blue-600 to-blue-800 rounded-2xl p-5 text-white shadow-lg">
+            <div className="flex items-center gap-2 mb-3">
+              <I.Sparkles width={15} height={15} className="text-blue-200" />
+              <span className="text-xs font-bold uppercase tracking-widest text-blue-200">Nexus Daily Briefing</span>
+            </div>
+            <p className="text-base font-bold mb-2">{briefing.headline}</p>
+            <p className="text-sm text-blue-100 leading-relaxed mb-4">{briefing.body}</p>
+            <div className="flex flex-wrap gap-2">
+              {briefing.actions.map((a, i) => (
+                <button key={i} onClick={() => handleAction(briefing.actionTargets[i])}
+                  className={`text-xs font-semibold px-3 py-1.5 rounded-lg transition-colors ${i === 0 ? 'bg-white text-blue-700 hover:bg-blue-50' : 'bg-white/15 text-white hover:bg-white/25'}`}>
+                  {a}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Priority Actions */}
+          <div className="bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700 rounded-2xl p-5">
+            <p className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-4">Priority Actions</p>
+            <div className="space-y-2">
+              {(WIDGETS[role] || []).filter(w => w.priority === 'high' || w.priority === 'medium').slice(0, 3).map((w, i) => (
+                <div key={w.id} className="flex items-start gap-3 p-3 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-700/50 transition-colors group cursor-pointer" onClick={() => handleAction(w.target)}>
+                  <div className="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5" style={{ background: w.badgeHex + '18', color: w.badgeHex }}>{i + 1}</div>
+                  <div className="flex-1 min-w-0">
+                    <p className="text-sm font-semibold text-slate-800 dark:text-slate-200 leading-snug">{w.title}</p>
+                    <p className="text-xs text-slate-400 mt-0.5 line-clamp-1">{w.desc}</p>
+                  </div>
+                  <I.ChevronRight width={14} height={14} className="text-slate-300 group-hover:text-blue-500 transition-colors mt-1 flex-shrink-0" />
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Copilot Bar */}
+          <div>
+            <p className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3">Ask Nexus</p>
+            <CopilotBar role={role} onSubmit={onSubmit} loading={loading} />
+          </div>
+
+          {/* Copilot Response */}
+          {loading && (
+            <div className="animate-fade-in space-y-3">
+              <div className="h-5 shimmer rounded-lg w-2/3" />
+              <div className="grid grid-cols-3 gap-3"><div className="h-36 shimmer rounded-xl"/><div className="h-36 shimmer rounded-xl"/><div className="h-36 shimmer rounded-xl"/></div>
+            </div>
+          )}
+          <CopilotResponse resp={resp} onNavigate={setView} setModal={setModal} />
+        </div>
+      </div>
+
+      {/* ── Right Panel ── */}
+      <div className="hidden lg:flex flex-col w-72 flex-shrink-0 border-l border-slate-200 dark:border-slate-700/60 bg-white/50 dark:bg-slate-900/30 overflow-y-auto px-4 py-5 gap-6">
+
+        {/* Today's Schedule */}
+        <div>
+          <p className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3">Today's Schedule</p>
+          <div className="space-y-1">
+            {DAILY_SCHEDULE.map((s, i) => (
+              <div key={i} className={`flex items-start gap-3 px-3 py-2.5 rounded-xl transition-colors ${!s.done ? 'bg-blue-50 dark:bg-blue-900/20' : 'opacity-50'}`}>
+                <div className="flex-shrink-0 mt-0.5">
+                  <div className="w-2 h-2 rounded-full mt-1.5" style={{ background: s.done ? '#94a3b8' : scheduleTypeColor[s.type] }} />
+                </div>
+                <div className="min-w-0">
+                  <p className={`text-xs font-semibold ${s.done ? 'line-through text-slate-400' : 'text-slate-700 dark:text-slate-300'}`}>{s.title}</p>
+                  <p className="text-[11px] text-slate-400 mt-0.5">{s.time}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Client Signals */}
+        <div>
+          <p className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3">Client Signals</p>
+          <div className="space-y-2">
+            {CLIENT_SIGNALS.map((c, i) => (
+              <button key={i} onClick={() => setView('client360')} className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors group">
+                <div className="w-8 h-8 rounded-lg flex items-center justify-center text-[10px] font-bold text-white flex-shrink-0" style={{ background: c.logoColor }}>{c.logo}</div>
+                <div className="flex-1 min-w-0 text-left">
+                  <p className="text-xs font-semibold text-slate-800 dark:text-slate-200">{c.name}</p>
+                  <p className={`text-[11px] mt-0.5 ${c.signal === 'up' ? 'val-up' : c.signal === 'down' ? 'val-down' : 'text-slate-400'}`}>{c.label}</p>
+                </div>
+                <span className="text-[11px] font-bold text-slate-400">{c.score}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* Recent Clients quick launch */}
+        <div>
+          <p className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3">Quick Access</p>
+          <div className="grid grid-cols-2 gap-2">
+            {RECENT_CLIENTS.map(c => (
+              <button key={c.id} onClick={() => setView('client360')} className="card-hover bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700 rounded-xl p-3 text-left">
+                <div className="w-7 h-7 rounded-lg flex items-center justify-center text-white text-[10px] font-bold mb-2" style={{ background: c.logoColor }}>{c.logo}</div>
+                <p className="text-xs font-semibold text-slate-900 dark:text-slate-100 truncate">{c.name}</p>
+                <p className="text-[10px] text-slate-400 mt-0.5">{c.rating}</p>
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+// ── FEED VIEW ──────────────────────────────────────────────────────────────
+const FeedView = ({ role, setView, setModal, resp, loading, onSubmit }) => {
+  const feedItems = FEED_ITEMS_BY_ROLE[role] || [];
+
+  const handleAction = (target) => {
+    if (target === 'warroom' || target === 'simulate') setModal(target);
+    else if (target === 'proposal') setModal('proposal');
+    else if (target === 'email') setModal('email');
+    else if (target === 'opportunity') setView('opportunity');
+    else setView('client360');
+  };
+
+  return (
+    <div className="flex flex-1 min-h-0 overflow-hidden">
+      {/* ── Feed Column ── */}
+      <div className="flex-1 overflow-y-auto px-6 py-5">
+        <div className="max-w-xl mx-auto space-y-4">
+
+          {/* Slim Copilot */}
+          <CopilotBar role={role} onSubmit={onSubmit} loading={loading} />
+          {loading && (
+            <div className="animate-fade-in space-y-3 mt-2">
+              <div className="h-5 shimmer rounded-lg w-2/3" />
+              <div className="grid grid-cols-2 gap-3"><div className="h-32 shimmer rounded-xl"/><div className="h-32 shimmer rounded-xl"/></div>
+            </div>
+          )}
+          {resp && <CopilotResponse resp={resp} onNavigate={setView} setModal={setModal} />}
+
+          {!resp && !loading && (
+            <>
+              <div className="flex items-center gap-2 pt-2">
+                <span className="live-dot w-2 h-2 rounded-full bg-green-500 inline-block" />
+                <p className="text-xs font-bold text-slate-400 uppercase tracking-wider">Intelligence Feed · Live</p>
+                <span className="ml-auto text-xs text-slate-400">{feedItems.length} items</span>
+              </div>
+              {feedItems.map((item, i) => (
+                <div key={item.id} className={`animate-slide-up bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700 rounded-2xl p-4 priority-${item.priority} card-hover`} style={{ animationDelay: `${i * 0.06}s` }}>
+                  <div className="flex items-start gap-3">
+                    <span className="text-xl flex-shrink-0 mt-0.5">{item.emoji}</span>
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-center gap-2 flex-wrap mb-1.5">
+                        <span className="text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded-md" style={{ background: item.badgeHex + '18', color: item.badgeHex }}>{item.badge}</span>
+                        <span className="text-[11px] text-slate-400">{item.time}</span>
+                      </div>
+                      <p className="text-sm font-semibold text-slate-900 dark:text-slate-100 leading-snug mb-1">{item.title}</p>
+                      <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed mb-3">{item.body}</p>
+                      <button onClick={() => handleAction(item.target)} className="text-xs font-semibold text-blue-600 dark:text-blue-400 hover:text-blue-700 flex items-center gap-1 group">
+                        {item.action}<I.ChevronRight width={12} height={12} className="group-hover:translate-x-0.5 transition-transform" />
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </>
+          )}
+        </div>
+      </div>
+
+      {/* ── Right Panel ── */}
+      <div className="hidden lg:flex flex-col w-64 flex-shrink-0 border-l border-slate-200 dark:border-slate-700/60 bg-white/50 dark:bg-slate-900/30 overflow-y-auto px-4 py-5 gap-6">
+
+        {/* Pinned */}
+        <div>
+          <p className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3">Pinned</p>
+          <div className="space-y-2">
+            {PINNED_ITEMS.map((p, i) => (
+              <button key={i} onClick={() => handleAction(p.target)} className="w-full text-left p-3 bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700 rounded-xl hover:border-blue-300 dark:hover:border-blue-700 transition-colors group">
+                <p className="text-xs font-semibold text-slate-800 dark:text-slate-200 group-hover:text-blue-600 dark:group-hover:text-blue-400">{p.label}</p>
+                <p className="text-[11px] text-slate-400 mt-0.5">{p.sublabel}</p>
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* Recently Viewed */}
+        <div>
+          <p className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3">Recently Viewed</p>
+          <div className="space-y-1">
+            {[['Amazon 360', '1h ago', 'client360'], ['MSFT Treasury', 'Yesterday', 'client360'], ['$5B RCF Opp', '2d ago', 'opportunity']].map(([l, t, target]) => (
+              <button key={l} onClick={() => setView(target)} className="w-full flex items-center justify-between px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                <span className="text-xs text-slate-600 dark:text-slate-400">{l}</span>
+                <span className="text-[11px] text-slate-400">{t}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* Team Activity */}
+        <div>
+          <p className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3">Team Activity</p>
+          <div className="space-y-3">
+            {TEAM_ACTIVITY.map((a, i) => (
+              <div key={i} className="flex items-start gap-2">
+                <div className="w-7 h-7 rounded-full flex items-center justify-center text-[10px] font-bold text-white flex-shrink-0" style={{ background: avatarColor(a.avatar) }}>{a.avatar}</div>
+                <div className="min-w-0">
+                  <p className="text-xs text-slate-700 dark:text-slate-300"><span className="font-semibold">{a.author.split(' ')[0]}</span> {a.action}</p>
+                  <p className="text-[11px] text-slate-400 mt-0.5">{a.time}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+// ── HOME VIEW (shell with toggle) ──────────────────────────────────────────
+const HomeView = ({ role, setView, setModal }) => {
+  const [viewMode, setViewMode] = useState(() => localStorage.getItem('nexus_view_mode') || 'today');
   const [resp, setResp] = useState(null);
   const [loading, setLoading] = useState(false);
-  const widgets = WIDGETS[role] || [];
+
+  // Reset copilot response when switching modes
+  const handleSetMode = (m) => { setViewMode(m); setResp(null); };
+
   const handleSubmit = (q) => {
     setLoading(true); setResp(null);
     setTimeout(() => { setLoading(false); setResp(getCopilotResponse(q)); }, 1400);
   };
-  const handleAction = (target) => {
-    if (target === 'warroom') setModal('warroom');
-    else if (target === 'opportunity') setView('opportunity');
-    else if (target === 'client360') setView('client360');
-  };
+
+  const sharedProps = { role, setView, setModal, resp, loading, onSubmit: handleSubmit };
+
   return (
-    <div className="flex flex-1 min-h-0 overflow-hidden">
-      <div className="flex-1 overflow-y-auto px-6 py-8">
-        <div className="max-w-2xl mx-auto">
-          <div className="text-center mb-8">
-            <div className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-600 to-cyan-500 shadow-lg mb-4">
-              <I.Sparkles width={22} height={22} className="text-white" />
-            </div>
-            <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100 mb-1">{cfg.greeting}</h1>
-            <p className="text-sm text-slate-500 dark:text-slate-400">{cfg.subtitle}</p>
-          </div>
-          <CopilotBar role={role} onSubmit={handleSubmit} loading={loading} />
-          {loading && (
-            <div className="mt-8 max-w-2xl mx-auto animate-fade-in">
-              <div className="h-6 shimmer rounded-lg mb-3 w-3/4 mx-auto" />
-              <div className="grid grid-cols-3 gap-3"><div className="h-40 shimmer rounded-xl"/><div className="h-40 shimmer rounded-xl"/><div className="h-40 shimmer rounded-xl"/></div>
-            </div>
-          )}
-          <CopilotResponse resp={resp} onNavigate={setView} setModal={setModal} />
-          {!resp && !loading && (
-            <div className="mt-10">
-              <p className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-4 text-center">Recent Clients</p>
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                {RECENT_CLIENTS.map(c => (
-                  <button key={c.id} onClick={() => setView('client360')} className="card-hover bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700 rounded-xl p-3 text-left">
-                    <div className="w-9 h-9 rounded-xl flex items-center justify-center text-white text-xs font-bold mb-2" style={{ background: c.logoColor }}>{c.logo}</div>
-                    <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">{c.name}</p>
-                    <p className="text-xs text-slate-400 mt-0.5">{c.rating} · {c.ticker}</p>
-                  </button>
-                ))}
-              </div>
-            </div>
-          )}
-        </div>
+    <div className="flex flex-col flex-1 min-h-0 overflow-hidden">
+      {/* Persistent toggle bar */}
+      <div className="flex items-center justify-between px-6 py-2.5 border-b border-slate-200 dark:border-slate-700/60 bg-white/80 dark:bg-slate-900/80 backdrop-blur flex-shrink-0">
+        <ViewToggle mode={viewMode} setMode={handleSetMode} />
+        <p className="text-xs text-slate-400 hidden sm:block">
+          {viewMode === 'today' ? 'Structured daily briefing with schedule & priorities' : 'Live intelligence stream sorted by urgency'}
+        </p>
       </div>
-      <div className="hidden lg:flex flex-col w-80 xl:w-88 flex-shrink-0 border-l border-slate-200 dark:border-slate-700/60 bg-white/50 dark:bg-slate-900/30 overflow-y-auto px-4 py-4 gap-3">
-        <div className="flex items-center justify-between mb-1">
-          <p className="text-xs font-bold text-slate-400 uppercase tracking-wider">Today's Intelligence</p>
-          <span className="live-dot w-2 h-2 rounded-full bg-green-500 inline-block" title="Live" />
-        </div>
-        {widgets.map((w, i) => <WidgetCard key={w.id} w={w} onAction={handleAction} idx={i} />)}
-      </div>
+      {viewMode === 'today' ? <TodayView {...sharedProps} /> : <FeedView {...sharedProps} />}
     </div>
   );
 };

@@ -258,3 +258,83 @@ const RECENT_CLIENTS = [
   { id:'walmart',   name:'Walmart',   ticker:'WMT',  industry:'Retail',             rating:'AA',  logo:'WMT', logoColor:'#007dc6' },
   { id:'fedex',     name:'FedEx',     ticker:'FDX',  industry:'Logistics',          rating:'BBB+',logo:'FDX', logoColor:'#4d148c' },
 ];
+
+const DAILY_SCHEDULE = [
+  { time: '9:00 AM',  title: 'Amazon deal team standup',          type: 'internal', done: true  },
+  { time: '11:30 AM', title: 'MSFT treasury review call',         type: 'client',   done: true  },
+  { time: '2:30 PM',  title: 'Amazon Q1 earnings call',           type: 'market',   done: false },
+  { time: '4:00 PM',  title: 'War room: Amazon credit pitch prep', type: 'internal', done: false },
+];
+
+const CLIENT_SIGNALS = [
+  { name: 'Amazon',    logo: 'AMZ', logoColor: '#FF9900', signal: 'up',   label: '2 urgent actions',   score: 92 },
+  { name: 'Microsoft', logo: 'MSF', logoColor: '#00a4ef', signal: 'flat', label: '1 pending review',   score: 74 },
+  { name: 'Walmart',   logo: 'WMT', logoColor: '#007dc6', signal: 'flat', label: 'Nurture',            score: 58 },
+  { name: 'FedEx',     logo: 'FDX', logoColor: '#4d148c', signal: 'down', label: 'Auth rate alert',    score: 41 },
+];
+
+const AI_BRIEFING = {
+  rm: {
+    headline: 'Amazon is your #1 priority today.',
+    body: "Goldman pre-pitched Amazon's $5B credit renewal last week — your 3-week window to respond opens now. Q1 earnings beat (AWS +28%) gives you a natural opener. Bundling credit + treasury + merchant services differentiates from Goldman: $33.6M total revenue vs. $18.5M credit-only, and win probability jumps from 68% to ~88%.",
+    actions: ['Generate term sheet', 'Draft email to Andy Zhang', 'Open deal war room'],
+    actionTargets: ['proposal', 'email', 'warroom'],
+  },
+  treasury: {
+    headline: 'Two time-sensitive treasury opportunities today.',
+    body: "Amazon's Q2 FCF dip to $5.3B is the trigger to pitch TMS consolidation — their fragmented 14-bank setup costs $2.1M in annual inefficiency. Separately, the FOMC hold decision increases FX hedging urgency for Amazon's $10B+ international exposure. Recommend scheduling both conversations this week.",
+    actions: ['Build TMS proposal', 'FX hedging analysis', 'Open war room'],
+    actionTargets: ['proposal', 'client360', 'warroom'],
+  },
+  merchant: {
+    headline: 'Amazon Pay auth rate alert — and a major cross-sell entry point.',
+    body: "Amazon Pay's auth rate dipped to 96.9%, below the 97.5% benchmark. This is an immediate pitch hook for our routing optimization platform. More importantly: RM Sarah Chen's $5B credit deal with Amazon creates a rare bundled entry for end-to-end payment processing — $28.4B annual volume at stake.",
+    actions: ['Auth rate analysis', 'Collaborate with RM', 'View merchant opportunity'],
+    actionTargets: ['client360', 'warroom', 'opportunity'],
+  },
+  ib: {
+    headline: 'Amazon M&A signals are intensifying — act this week.',
+    body: "Amazon's $8.2B CAPEX + AWS healthcare hiring surge points to a near-term acquisition in healthcare AI. Three targets identified. Separately, IG spreads are at 6-month tights — ideal window for Amazon to issue $3B in 10/30yr bonds, saving ~$180M vs. 2025 pricing. Two distinct pitches, both time-sensitive.",
+    actions: ['View M&A targets', 'Bond issuance analysis', 'Draft pitch memo'],
+    actionTargets: ['opportunity', 'client360', 'proposal'],
+  },
+};
+
+const FEED_ITEMS_BY_ROLE = {
+  rm: [
+    { id:'f1', time:'2h ago',  priority:'urgent', emoji:'🔴', badge:'Urgent',        badgeHex:'#ef4444', title:'Goldman pre-pitched Amazon credit deal',          body:'3-week window to respond. Submit indicative terms for $5B revolving facility before Q2 treasury review cycle.',                                action:'View Opportunity',    target:'opportunity' },
+    { id:'f2', time:'4h ago',  priority:'high',   emoji:'✦',  badge:'AI Insight',    badgeHex:'#3b82f6', title:'Amazon Q2 FCF dip opens treasury bundle window',  body:'FCF est. $5.3B — 58% below Q4\'25 peak. Seasonal pattern matches TMS + commercial card pitch. $340M optimization modeled.',              action:'Build Proposal',     target:'proposal'    },
+    { id:'f3', time:'5h ago',  priority:'medium', emoji:'💳', badge:'Merchant Alert', badgeHex:'#f59e0b', title:'Amazon Pay auth rate dipped 0.3% WoW',            body:'96.9% → below 97.5% benchmark. Root cause: network routing update. Our platform guarantees 97.8%. Pitch window open.',                    action:'View Analysis',      target:'client360'   },
+    { id:'f4', time:'6h ago',  priority:'medium', emoji:'🤝', badge:'Team',          badgeHex:'#10b981', title:'James Park updated Amazon term sheet',             body:'DCM updated pricing to SOFR+63bps, 28bp commitment fee. Ready for your review before client submission.',                                   action:'Open War Room',      target:'warroom'     },
+    { id:'f5', time:'8h ago',  priority:'low',    emoji:'📈', badge:'Market',        badgeHex:'#8b5cf6', title:'IG spreads at 6-month tights',                     body:'Amazon AA- ideal for 10/30yr issuance. Est. $180M savings vs 2025 on a $3B deal.',                                                          action:'View Market Brief',  target:'client360'   },
+    { id:'f6', time:'1d ago',  priority:'low',    emoji:'📋', badge:'News',          badgeHex:'#64748b', title:'Amazon Q1\'26: AWS +28% YoY, beat on all metrics', body:'Strong results open capital structure conversation. Earnings call today 2:30 PM — 3 talking points ready.',                                  action:'View Prep Brief',    target:'client360'   },
+  ],
+  treasury: [
+    { id:'f1', time:'2h ago',  priority:'urgent', emoji:'🏦', badge:'Urgent',        badgeHex:'#ef4444', title:'Amazon TMS pitch window open — FCF dip confirmed', body:'Q2 FCF dips 58%. Amazon\'s 14-bank fragmented setup costs $2.1M/yr. Consolidation ROI model ready.',                                         action:'Build TMS Proposal', target:'proposal'    },
+    { id:'f2', time:'3h ago',  priority:'high',   emoji:'🌍', badge:'FX Alert',      badgeHex:'#3b82f6', title:'FOMC hold increases Amazon FX hedging urgency',    body:'USD/EUR basis risk growing on Amazon\'s 38% intl revenue. $2.8M advisory fee opportunity.',                                              action:'FX Analysis',        target:'client360'   },
+    { id:'f3', time:'5h ago',  priority:'medium', emoji:'✦',  badge:'AI Insight',    badgeHex:'#8b5cf6', title:'Working capital bundle: $340M optimization',       body:'Supply chain finance + commercial card + accelerated receivables. Q2 is the pitch trigger.',                                               action:'Model Bundle',        target:'simulate'    },
+    { id:'f4', time:'1d ago',  priority:'low',    emoji:'📋', badge:'News',          badgeHex:'#64748b', title:'Amazon Q1\'26 beat — treasury team receptive',      body:'Strong results and AWS growth means Amazon is likely expanding banking relationships. Right time to pitch consolidation.',                  action:'View Client 360',    target:'client360'   },
+  ],
+  merchant: [
+    { id:'f1', time:'1h ago',  priority:'urgent', emoji:'⚠️', badge:'Perf Alert',   badgeHex:'#ef4444', title:'Amazon Pay auth rate dipped to 96.9%',             body:'Below 97.5% benchmark. Our routing: 97.8%. Each 0.1% = $28.4M recovered sales. Pitch hook is live.',                                     action:'View Auth Analysis', target:'client360'   },
+    { id:'f2', time:'2h ago',  priority:'high',   emoji:'🔗', badge:'Cross-sell',    badgeHex:'#8b5cf6', title:'RM\'s $5B credit deal = payment processing entry',  body:'Sarah Chen\'s Amazon credit deal opens door. $28.4B annual volume. Bundle = $8.1M revenue, 94% fit.',                                   action:'Collaborate with RM', target:'warroom'    },
+    { id:'f3', time:'5h ago',  priority:'medium', emoji:'📈', badge:'Growth Signal', badgeHex:'#10b981', title:'340K new Amazon Marketplace sellers onboarded Q1',  body:'Each needs processing + instant settlements + fraud protection. $1.2B+ TPV opportunity.',                                                action:'View Analysis',      target:'client360'   },
+    { id:'f4', time:'1d ago',  priority:'low',    emoji:'📋', badge:'News',          badgeHex:'#64748b', title:'Amazon Pay reaches 200M active users globally',      body:'Scale milestone = stronger negotiating position for our platform pitch. Priya Sharma is the right contact.',                             action:'View Client 360',    target:'client360'   },
+  ],
+  ib: [
+    { id:'f1', time:'3h ago',  priority:'urgent', emoji:'🎯', badge:'M&A Intel',     badgeHex:'#8b5cf6', title:'Amazon M&A signal: healthcare AI acquisition likely','body':'$8.2B CAPEX + AWS healthcare hiring. 3 targets identified. First-mover advisory advantage available now.',                              action:'View M&A Brief',     target:'opportunity' },
+    { id:'f2', time:'2h ago',  priority:'high',   emoji:'📊', badge:'Market Window', badgeHex:'#10b981', title:'IG spreads at 6-month tights — bond issuance window', body:'Amazon AA- + strong FCF profile ideal for 10/30yr. Est. $180M savings vs 2025 on $3B deal.',                                           action:'View Market Analysis',target:'client360'  },
+    { id:'f3', time:'6h ago',  priority:'medium', emoji:'✦',  badge:'AI Insight',    badgeHex:'#3b82f6', title:'Amazon Q1 beat supports equity issuance case too',  body:'Stock +4% post earnings. Optionality on equity vs. debt financing — worth presenting both scenarios.',                                    action:'Build Pitch',        target:'proposal'    },
+  ],
+};
+
+const PINNED_ITEMS = [
+  { label: 'Amazon $5B RCF', sublabel: 'Closes Jul 30 · 68% prob', target: 'opportunity' },
+  { label: 'Amazon Earnings Follow-up', sublabel: 'Draft ready · Send to Andy Zhang', target: 'email' },
+];
+
+const TEAM_ACTIVITY = [
+  { author: 'James Park',    avatar: 'JP', action: 'updated Amazon term sheet',        time: '45m ago' },
+  { author: 'Mia Rodriguez', avatar: 'MR', action: 'flagged merchant cross-sell opp',  time: '2h ago'  },
+  { author: 'Tom Walsh',     avatar: 'TW', action: 'shared TMS ROI model',             time: '3h ago'  },
+];
